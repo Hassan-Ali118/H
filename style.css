@@ -1,0 +1,583 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* =================================
+   GLOBAL CSS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --background: #11110f;
+    --surface: #191916;
+    --cream: #f4efe6;
+    --gold: #c6a66b;
+    --muted: #aaa69d;
+    --border: rgba(198, 166, 107, 0.2);
+}
+
+body {
+    background: var(--background);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+/* =================================
+   NAVBAR
+================================= */
+
+header {
+    width: 100%;
+    padding: 22px 9%;
+    background: rgba(17, 17, 15, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo > a {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 34px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+
+/* =================================
+   HOME SECTION
+================================= */
+
+#Home {
+    min-height: 650px;
+    padding: 80px 10%;
+
+    display: grid;
+
+    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-rows: auto auto;
+
+    grid-template-areas:
+        "heading image"
+        "subtitle image";
+
+    align-content: center;
+    align-items: center;
+
+    column-gap: 65px;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 50%,
+            rgba(198, 166, 107, 0.09),
+            transparent 45%
+        ),
+        var(--background);
+}
+
+#Home h1 {
+    grid-area: heading;
+    align-self: end;
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.15;
+    font-weight: 600;
+
+    max-width: 540px;
+    margin-bottom: 20px;
+}
+
+#Home p {
+    grid-area: subtitle;
+    align-self: start;
+
+    color: var(--gold);
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   PROFILE IMAGE
+================================= */
+
+.profile-img {
+    grid-area: image;
+    justify-self: end;
+
+    width: min(100%, 350px);
+    aspect-ratio: 1 / 1;
+    height: auto;
+
+    object-fit: cover;
+
+    border-radius: 18px;
+    border: 1px solid var(--border);
+
+    padding: 9px;
+    background: var(--surface);
+
+    box-shadow: 18px 18px 0 rgba(198, 166, 107, 0.10);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.profile-img:hover {
+    transform: translateY(-6px);
+
+    box-shadow: 22px 22px 0 rgba(198, 166, 107, 0.16);
+}
+
+
+/* =================================
+   ABOUT ME SECTION
+================================= */
+
+#About-Me {
+    padding: 110px 12%;
+
+    text-align: center;
+
+    background: var(--surface);
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+#About-Me h2,
+#Contact-Me h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 600;
+
+    color: var(--cream);
+    margin-bottom: 28px;
+}
+
+
+/* Heading Gold Underline */
+
+#About-Me h2::after,
+#Contact-Me h2::after {
+    content: "";
+
+    display: block;
+
+    width: 55px;
+    height: 2px;
+
+    margin: 15px auto 0;
+
+    background: var(--gold);
+}
+
+
+/* About Paragraph */
+
+#About-Me p {
+    max-width: 850px;
+    margin: auto;
+
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 2;
+}
+
+
+/* =================================
+   CONTACT SECTION
+================================= */
+
+#Contact-Me {
+    padding: 100px 20px;
+
+    text-align: center;
+
+    background: var(--background);
+}
+
+.contact-heading p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+
+/* Contact Form */
+
+.contact-form {
+    max-width: 570px;
+    margin: auto;
+
+    padding: 38px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    text-align: left;
+
+    transition: border-color 0.3s ease;
+}
+
+.contact-form:hover {
+    border-color: rgba(198, 166, 107, 0.45);
+}
+
+
+/* Form Groups */
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+
+/* Labels */
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--cream);
+    font-size: 14px;
+}
+
+
+/* Input and Textarea */
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+
+    padding: 15px;
+
+    background: var(--background);
+    color: var(--cream);
+
+    border: 1px solid #39362f;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: border-color 0.3s ease;
+}
+
+
+/* Focus Effect */
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+}
+
+
+/* Textarea */
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+
+/* Submit Button */
+
+.contact-form button {
+    width: 100%;
+
+    padding: 15px;
+
+    background: var(--gold);
+    color: #171510;
+
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+.contact-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Form Status Message */
+
+#form-status {
+    margin-top: 15px;
+
+    text-align: center;
+
+    color: var(--gold);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    padding: 50px 20px 30px;
+
+    text-align: center;
+
+    background: #0b0b09;
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* Footer Heading */
+
+.footer-content h3 {
+    font-family: 'Playfair Display', serif;
+
+    color: var(--cream);
+
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.footer-content p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* Social Links */
+
+.social-links {
+    display: flex;
+
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 28px;
+
+    margin: 25px 0;
+}
+
+.social-links a {
+    color: var(--gold);
+
+    font-size: 14px;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--cream);
+}
+
+
+/* Copyright */
+
+.copyright {
+    margin-top: 25px;
+    font-size: 12px !important;
+}
+
+
+/* =================================
+   WHATSAPP FLOATING BUTTON
+================================= */
+
+.whatsapp-float {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #25d366;
+    color: white;
+
+    font-size: 28px;
+
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    z-index: 999;
+
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-5px);
+}
+
+
+/* =================================
+   RESPONSIVE WEBSITE
+================================= */
+
+@media (max-width: 750px) {
+
+    /* Navbar */
+
+    header {
+        padding: 18px 6%;
+    }
+
+    .logo {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 22px;
+    }
+
+
+    /* Home Section */
+
+    #Home {
+        min-height: auto;
+
+        padding: 75px 7%;
+
+        grid-template-columns: 1fr;
+
+        grid-template-areas:
+            "image"
+            "heading"
+            "subtitle";
+
+        text-align: center;
+
+        justify-items: center;
+
+        gap: 25px;
+    }
+
+    .profile-img {
+        justify-self: center;
+        width: min(75%, 280px);
+    }
+
+    #Home h1 {
+        font-size: 38px;
+        margin-bottom: 0;
+    }
+
+    #Home p {
+        font-size: 16px;
+    }
+
+
+    /* About Section */
+
+    #About-Me {
+        padding: 75px 7%;
+    }
+
+    #About-Me h2,
+    #Contact-Me h2 {
+        font-size: 33px;
+    }
+
+    #About-Me p {
+        font-size: 14px;
+    }
+
+
+    /* Contact Form */
+
+    .contact-form {
+        padding: 25px;
+    }
+
+}
+
+
+/* =================================
+   SMALL MOBILE DEVICES
+================================= */
+
+@media (max-width: 380px) {
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    #Home h1 {
+        font-size: 31px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+
+    .whatsapp-float {
+        right: 15px;
+        bottom: 15px;
+    }
+
+}
