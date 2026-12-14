@@ -1,167 +1,382 @@
 
-/* =================================
-   HASSAN ALI PORTFOLIO
-   GOOGLE SHEETS CONTACT FORM
-================================= */
+/* ==========================================
+   HASSAN ALI | PORTFOLIO
+   Google Sheets Backend + Premium Animations
+========================================== */
 
-// Contact Form Elements
+document.addEventListener("DOMContentLoaded", function () {
 
-const contactForm = document.getElementById("contact-form");
+    // ======================================
+    // 1. GOOGLE SHEETS BACKEND URL
+    // ======================================
 
-const formStatus = document.getElementById("form-status");
-
-const submitButton = contactForm.querySelector("button");
-
-
-// Google Apps Script Web App URL
-
-const scriptURL = "YOUR_GOOGLE_APPS_SCRIPT_URL";
+    const scriptURL = "https://script.google.com/macros/s/AKfycbx9nth75QcREjLdR2rFXnurm19nEITdy0mMby3SIdpGX0-yDY7fmfk1hElkbufteWIn/exec";
 
 
-// =================================
-// FORM SUBMISSION
-// =================================
+    // ======================================
+    // 2. NAVBAR SCROLL ANIMATION
+    // ======================================
 
-contactForm.addEventListener("submit", async function (event) {
+    const header = document.querySelector("header");
 
-    // Prevent Default Form Submission
+    function updateNavbar() {
 
-    event.preventDefault();
-
-
-    // Get Input Values
-
-    const name = document.getElementById("name").value.trim();
-
-    const email = document.getElementById("email").value.trim();
-
-    const message = document.getElementById("message").value.trim();
-
-
-    // =================================
-    // FORM VALIDATION
-    // =================================
-
-    if (!name || !email || !message) {
-
-        formStatus.textContent = "Please fill in all fields.";
-
-        return;
+        if (header) {
+            header.classList.toggle(
+                "scrolled",
+                window.scrollY > 30
+            );
+        }
 
     }
 
+    window.addEventListener("scroll", updateNavbar);
 
-    // Name Length Validation
-
-    if (name.length > 100) {
-
-        formStatus.textContent = "Name is too long.";
-
-        return;
-
-    }
+    updateNavbar();
 
 
-    // Email Validation
+    // ======================================
+    // 3. PREMIUM SCROLL REVEAL ANIMATIONS
+    // ======================================
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const style = document.createElement("style");
 
-    if (!emailPattern.test(email)) {
+    style.textContent = `
 
-        formStatus.textContent = "Please enter a valid email address.";
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s ease;
+        }
 
-        return;
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-    }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-35px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal-left.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(35px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal-right.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        header {
+            transition:
+                background 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(17, 17, 15, 0.98);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+        }
+
+        .profile-img {
+            animation: profileEntrance 1s ease both;
+        }
+
+        @keyframes profileEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal,
+            .reveal-left,
+            .reveal-right,
+            .profile-img {
+                animation: none;
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+    `;
+
+    document.head.appendChild(style);
 
 
-    // Message Length Validation
+    // ======================================
+    // 4. INTERSECTION OBSERVER
+    // ======================================
 
-    if (message.length > 3000) {
+    const revealElements = document.querySelectorAll(
+        "#Home h1, #Home p, " +
+        "#About-Me h2, #About-Me p, " +
+        "#Contact-Me h2, .contact-heading, " +
+        ".contact-form, .footer-content"
+    );
 
-        formStatus.textContent = "Message is too long.";
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-        return;
+    if ("IntersectionObserver" in window && !reducedMotion) {
 
-    }
+        const observer = new IntersectionObserver(
+            function (entries, observer) {
 
+                entries.forEach(function (entry) {
 
-    // Check Backend URL
+                    if (entry.isIntersecting) {
 
-    if (scriptURL === "YOUR_GOOGLE_APPS_SCRIPT_URL") {
+                        entry.target.classList.add("show");
 
-        formStatus.textContent = "Backend is not connected yet.";
+                        observer.unobserve(entry.target);
 
-        return;
+                    }
 
-    }
+                });
 
+            },
+            {
+                threshold: 0.12
+            }
+        );
 
-    // =================================
-    // SENDING DATA TO GOOGLE SHEETS
-    // =================================
+        revealElements.forEach(function (element) {
 
-    submitButton.disabled = true;
+            element.classList.add("reveal");
 
-    submitButton.textContent = "Sending...";
-
-    formStatus.textContent = "";
-
-
-    // Prepare Form Data
-
-    const formData = new URLSearchParams();
-
-    formData.append("name", name);
-
-    formData.append("email", email);
-
-    formData.append("message", message);
-
-
-    try {
-
-        // Send Data to Google Apps Script
-
-        await fetch(scriptURL, {
-
-            method: "POST",
-
-            mode: "no-cors",
-
-            body: formData
+            observer.observe(element);
 
         });
 
+    } else {
 
-        // Display Submission Message
-
-        formStatus.textContent =
-            "Your message has been submitted!";
-
-        // Reset Form
-
-        contactForm.reset();
-
-
-    } catch (error) {
-
-        // Error Message
-
-        formStatus.textContent =
-            "Something went wrong. Please try again.";
-
-        console.error("Submission Error:", error);
-
-
-    } finally {
-
-        // Restore Button
-
-        submitButton.disabled = false;
-
-        submitButton.textContent = "Send Message";
+        revealElements.forEach(function (element) {
+            element.classList.add("show");
+        });
 
     }
+
+
+    // ======================================
+    // 5. SMOOTH NAVIGATION
+    // ======================================
+
+    document.querySelectorAll('.nav-links a').forEach(
+        function (link) {
+
+            link.addEventListener("click", function (event) {
+
+                const targetID = this.getAttribute("href");
+
+                const target = document.querySelector(targetID);
+
+                if (target) {
+
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: reducedMotion ? "auto" : "smooth",
+                        block: "start"
+                    });
+
+                }
+
+            });
+
+        }
+    );
+
+
+    // ======================================
+    // 6. PROFILE IMAGE HOVER EFFECT
+    // ======================================
+
+    const profileImage = document.querySelector(".profile-img");
+
+    if (profileImage && !reducedMotion) {
+
+        profileImage.addEventListener("mouseenter", function () {
+
+            this.style.transform = "translateY(-7px)";
+
+        });
+
+        profileImage.addEventListener("mouseleave", function () {
+
+            this.style.transform = "translateY(0)";
+
+        });
+
+    }
+
+
+    // ======================================
+    // 7. GOOGLE SHEETS CONTACT FORM
+    // ======================================
+
+    const contactForm = document.querySelector("#contact-form");
+
+    const formStatus = document.querySelector("#form-status");
+
+    if (contactForm && formStatus) {
+
+        const submitButton = contactForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        contactForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            // Get form values
+
+            const name = document.querySelector("#name").value.trim();
+
+            const email = document.querySelector("#email").value.trim();
+
+            const message = document.querySelector("#message").value.trim();
+
+
+            // Validate form
+
+            if (!name || !email || !message) {
+
+                formStatus.textContent =
+                    "Please fill in all fields.";
+
+                formStatus.style.color = "#ff8585";
+
+                return;
+
+            }
+
+            if (!document.querySelector("#email").checkValidity()) {
+
+                formStatus.textContent =
+                    "Please enter a valid email address.";
+
+                formStatus.style.color = "#ff8585";
+
+                return;
+
+            }
+
+
+            // Disable button
+
+            const originalText = submitButton.textContent;
+
+            submitButton.disabled = true;
+
+            submitButton.textContent = "Sending...";
+
+            formStatus.textContent = "Sending your message...";
+
+            formStatus.style.color = "#c6a66b";
+
+
+            // Prepare form data
+
+            const formData = new URLSearchParams();
+
+            formData.append("name", name);
+
+            formData.append("email", email);
+
+            formData.append("message", message);
+
+
+            // Send data to Google Sheets
+
+            try {
+
+                await fetch(scriptURL, {
+
+                    method: "POST",
+
+                    mode: "no-cors",
+
+                    body: formData
+
+                });
+
+                formStatus.textContent =
+                    "Thank you! Your message has been submitted. Please check the Google Sheet to confirm.";
+
+                formStatus.style.color = "#70db91";
+
+                contactForm.reset();
+
+            }
+
+            catch (error) {
+
+                console.error("Contact Form Error:", error);
+
+                formStatus.textContent =
+                    "Unable to send your message. Please try again.";
+
+                formStatus.style.color = "#ff8585";
+
+            }
+
+            finally {
+
+                submitButton.disabled = false;
+
+                submitButton.textContent = originalText;
+
+            }
+
+        });
+
+    }
+
+
+    // ======================================
+    // 8. FOOTER YEAR
+    // ======================================
+
+    const copyright = document.querySelector(".copyright");
+
+    if (copyright) {
+
+        copyright.textContent =
+            "© " + new Date().getFullYear() +
+            " Hassan Ali. All Rights Reserved.";
+
+    }
+
+
+    // ======================================
+    // 9. DEVELOPER CONSOLE MESSAGE
+    // ======================================
+
+    console.log(
+        "%c Hassan Ali | Portfolio ",
+        "background:#c6a66b;color:#11110f;padding:10px;font-weight:bold;"
+    );
+
+    console.log("Portfolio JavaScript loaded successfully!");
 
 });
