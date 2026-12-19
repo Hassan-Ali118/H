@@ -321,7 +321,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
 
                 formStatus.textContent =
-                    "Thank you! Your message has been submitted. Please check the Google Sheet to confirm.";
+                    "Thank you! Your message has been submitted.";
 
                 formStatus.style.color = "#70db91";
 
