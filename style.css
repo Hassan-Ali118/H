@@ -88,11 +88,12 @@ header {
     display: grid;
 
     grid-template-columns: 1.1fr 0.9fr;
-    grid-template-rows: auto auto;
+    grid-template-rows: auto auto auto;
 
     grid-template-areas:
         "heading image"
-        "subtitle image";
+        "subtitle image"
+        "button image";
 
     align-content: center;
     align-items: center;
@@ -128,6 +129,53 @@ header {
     color: var(--gold);
     font-size: 18px;
     letter-spacing: 1px;
+}
+
+
+/* =================================
+   DOWNLOAD APP BUTTON
+================================= */
+
+.download-app-btn {
+    grid-area: button;
+
+    justify-self: start;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 28px;
+    padding: 15px 25px;
+
+    background: var(--gold);
+    color: #171510;
+
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.download-app-btn:hover {
+    background: transparent;
+    color: var(--gold);
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 25px rgba(198, 166, 107, 0.15);
+}
+
+.download-app-btn:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 4px;
 }
 
 
@@ -504,7 +552,8 @@ header {
         grid-template-areas:
             "image"
             "heading"
-            "subtitle";
+            "subtitle"
+            "button";
 
         text-align: center;
 
@@ -525,6 +574,14 @@ header {
 
     #Home p {
         font-size: 16px;
+    }
+
+
+    /* Download Button */
+
+    .download-app-btn {
+        justify-self: center;
+        margin-top: 0;
     }
 
 
